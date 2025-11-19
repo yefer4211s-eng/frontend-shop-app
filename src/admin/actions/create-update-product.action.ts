@@ -32,7 +32,7 @@ export const createUpdateProductAction = async (productLike: Partial<Product> & 
     const { data } = await ShopApi<Product>({
         url: isCreating ? '/products' : `/products/${id}`,
         method: isCreating ? 'POST' : 'PATCH',
-        data: { ...rest, images: images }
+        data: { ...rest, images: imagesToSave }
     })
 
     return {
